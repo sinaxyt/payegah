@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PERSON RECORD</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Consolas, monospace;
+}
+
+body{
+    background:#050505;
+    color:#00ff88;
+    padding:30px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    border:1px solid #00ff88;
+    background:#0a0a0a;
+    padding:25px;
+}
+
+.header{
+    text-align:center;
+    font-size:32px;
+    margin-bottom:25px;
+    text-shadow:0 0 10px #00ff88;
+}
+
+.profile{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.photo{
+    width:250px;
+}
+
+.photo img{
+    width:100%;
+    border:1px solid #00ff88;
+}
+
+.info{
+    flex:1;
+}
+
+.item{
+    border:1px solid #00ff88;
+    padding:12px;
+    margin-bottom:10px;
+}
+
+.phone-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:10px;
+    margin-top:20px;
+}
+
+.phone-box{
+    border:1px solid #00ff88;
+    padding:15px;
+}
+
+.back{
+    display:inline-block;
+    margin-top:20px;
+    padding:10px 15px;
+    border:1px solid #00ff88;
+    color:#00ff88;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        PERSON RECORD
+    </div>
+
+    <div class="profile">
+
+        <div class="photo">
+            <img src="es.jpeg" alt="Profile Photo">
+        </div>
+
+        <div class="info">
+
+            <div class="item">First Name: Erfan </div>
+            <div class="item">Last Name: Shahin shahmaresi </div>
+            <div class="item">Record ID: not found </div>
+            <div class="item">Birth Date:  1390/10/19 </div>
+            <div class="item">City: Tabriz </div>
+            <div class="item">Status: active </div>
+
+        </div>
+
+    </div>
+
+    <h3 style="margin:20px 0;">
+        RELATED CONTACTS
+    </h3>
+
+    <div class="phone-grid">
+
+        <div class="phone-box">
+            Contact 1<br><br>
+           9964015475
+        </div>
+
+        <div class="phone-box">
+            Contact 2<br><br>
+            Not Found
+        </div>
+
+        <div class="phone-box">
+            Contact 3<br><br>
+           Not Found
+        </div>
+
+        <div class="phone-box">
+            Contact 4<br><br>
+            Not Found
+        </div>
+
+    </div>
+
+    <a class="back" href="d:/PAYEGAH DADE/search.html">
+        ← BACK TO SEARCH
+    </a>
+
+</div>
+
+</body>
+</html>

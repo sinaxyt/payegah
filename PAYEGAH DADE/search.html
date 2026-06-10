@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DATABASE SEARCH</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Consolas, monospace;
+}
+
+body{
+    background:#050505;
+    color:#00ff88;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+}
+
+.title{
+    text-align:center;
+    font-size:36px;
+    margin-bottom:30px;
+    text-shadow:0 0 15px #00ff88;
+}
+
+.search-box input{
+    width:100%;
+    padding:15px;
+    background:black;
+    border:1px solid #00ff88;
+    color:#00ff88;
+    font-size:16px;
+    outline:none;
+}
+
+.search-box button{
+    width:100%;
+    padding:15px;
+    margin-top:10px;
+    background:#00ff88;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:16px;
+}
+
+.search-box button:hover{
+    box-shadow:0 0 15px #00ff88;
+}
+
+.people{
+    display:none;
+    margin-top:20px;
+}
+
+.person{
+    margin-top:10px;
+}
+
+.person a{
+    display:block;
+    padding:15px;
+    border:1px solid #00ff88;
+    background:#0a0a0a;
+    color:#00ff88;
+    text-decoration:none;
+}
+
+.person a:hover{
+    box-shadow:0 0 15px #00ff88;
+}
+
+.no-result{
+    color:red;
+    text-align:center;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="title">
+        DATABASE SEARCH
+    </div>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="name & code ">
+
+        <button onclick="searchPeople()">
+            SEARCH
+        </button>
+
+    </div>
+
+    <div class="people" id="peopleList">
+
+        <div class="person"><a href="/d:\PAYEGAH DADE/person/sinasarvin/sinasarvin.html">sina sarvin</a></div>
+        <div class="person"><a href="/d:\PAYEGAH DADE/person/saeedsarvin/ss1.html">saeed sarvin </a></div>
+        <div class="person"><a href="/d:\PAYEGAH DADE/person/nimanajary/nn.html">nima najary </a></div>
+        <div class="person"><a href="/d:\PAYEGAH DADE/person/rahimnajary/nn1.html">rahim najary</a></div>
+        <div class="person"><a href="/d:\PAYEGAH DADE/person/mahnazaligoli/ma.html">mahnaze aligolizade </a></div>
+        <div class="person"><a href="/d:\PAYEGAH DADE/person/amiraligoli/aa.html">amir aligolizade </a></div>
+        <div class="person"><a href="/d:\PAYEGAH DADE/person/mahdialigoli/maa.html">mahdi aligolizade </a></div>
+        <div class="person"><a href="/d:\PAYEGAH DADE/person/samadmizani/sm.html">samad mizani </a></div>
+        <div class="person"><a href="/d:\PAYEGAH DADE/person/shahnazaligoli/saz.html">shahnaz aligolizade </a></div>
+        <div class="person"><a href="/d:\PAYEGAH DADE/person/alimahmoody/am.html">ali mahmoody </a></div>
+        <div class="person"><a href="/d:\PAYEGAH DADE/person/Ayhanmotallebi/aym.html">ayhan Motallebi </a></div>
+        <div class="person"><a href="/d:\PAYEGAH DADE/person/Ilyamahmoodzade/im.html">Ilya mahmoodzade </a></div>
+        <div class="person"><a href="/d:\PAYEGAH DADE/person/erfanshahin/es.html">erfan shahin </a></div>
+        <div class="person"><a href="/d:\PAYEGAH DADE/person/arvinmoginan/avm.html">arvin moginan </a></div>
+        <div class="person"><a href="/d:\PAYEGAH DADE/person/yasharhasanzade/yh.html">yashar hasanzade </a></div>
+        <div class="person"><a href="person16.html">نفر شانزدهم</a></div>
+        <div class="person"><a href="person17.html">نفر هفدهم</a></div>
+        <div class="person"><a href="person18.html">نفر هجدهم</a></div>
+        <div class="person"><a href="person19.html">نفر نوزدهم</a></div>
+        <div class="person"><a href="person20.html">نفر بیستم</a></div>
+
+    </div>
+
+    <div class="no-result" id="noResult"></div>
+
+</div>
+
+<script>
+
+document.getElementById("searchInput")
+.addEventListener("keypress", function(event){
+
+    if(event.key === "Enter"){
+        searchPeople();
+    }
+
+});
+
+function searchPeople(){
+
+    let input =
+    document.getElementById("searchInput")
+    .value
+    .trim()
+    .toLowerCase();
+
+    let list =
+    document.getElementById("peopleList");
+
+    let people =
+    document.getElementsByClassName("person");
+
+    let noResult =
+    document.getElementById("noResult");
+
+    noResult.innerHTML = "";
+
+    if(input === ""){
+        list.style.display = "none";
+        return;
+    }
+
+    list.style.display = "block";
+
+    let found = false;
+
+    for(let i=0;i<people.length;i++){
+
+        let text =
+        people[i].innerText.toLowerCase();
+
+        if(text.includes(input)){
+            people[i].style.display = "block";
+            found = true;
+        }else{
+            people[i].style.display = "none";
+        }
+
+    }
+
+    if(!found){
+        noResult.innerHTML = "NO RECORD FOUND";
+    }
+}
+
+</script>
+
+</body>
+</html>

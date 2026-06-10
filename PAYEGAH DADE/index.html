@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Database Access</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Consolas, monospace;
+}
+
+body{
+    background:#050505;
+    color:#00ff88;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-box{
+    width:400px;
+    padding:30px;
+    border:1px solid #00ff88;
+    box-shadow:0 0 20px #00ff88;
+    background:#0a0a0a;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+    letter-spacing:2px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    background:black;
+    border:1px solid #00ff88;
+    color:#00ff88;
+    margin-bottom:15px;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#00ff88;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    opacity:.8;
+}
+
+#error{
+    margin-top:15px;
+    color:red;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h2>DATABASE ACCESS</h2>
+
+    <input type="password" id="password" placeholder="PASSWORD">
+
+    <button onclick="login()">LOGIN</button>
+
+    <div id="error"></div>
+</div>
+
+<script>
+const PASSWORD = "1102";
+
+function login(){
+    const pass = document.getElementById("password").value;
+
+    if(pass === PASSWORD){
+        location.href = "search.html";
+    }else{
+        document.getElementById("error").innerText =
+        "ACCESS DENIED";
+    }
+}
+</script>
+
+</body>
+</html>
